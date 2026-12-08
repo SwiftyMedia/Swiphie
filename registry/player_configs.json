@@ -434,6 +434,7 @@
     "8fa7bfe4": { "sig": "PYu(2,6157,INPUT)", "nClass": "WW", "sts": 20727, "aliases": ["11d5aa1d"] },
     "b485e332": { "sig": "Yo(2,7910,INPUT)", "nClass": "Xo", "sts": 20779, "aliases": ["fe40e19e"] },
     "9244921b": { "sig": "od(18,7746,INPUT)", "nClass": "nd", "sts": 20780, "aliases": ["de68a001"] },
-    "05692067": { "sig": "Ea(8,1544,INPUT)", "nClass": "Ca", "sts": 20788, "aliases": ["74513560"] }
+    "05692067": { "sig": "Ea(8,1544,INPUT)", "nClass": "Ca", "sts": 20788, "aliases": ["74513560"] },
+    "4478f82b": { "sig": "Ka(26,8738,INPUT)", "nClass": "Ja", "sts": 20789, "aliases": ["2b0a67ed"] }
   }
 }
