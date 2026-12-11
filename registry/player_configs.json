@@ -437,6 +437,7 @@
     "05692067": { "sig": "Ea(8,1544,INPUT)", "nClass": "Ca", "sts": 20788, "aliases": ["74513560"] },
     "4478f82b": { "sig": "Ka(26,8738,INPUT)", "nClass": "Ja", "sts": 20789, "aliases": ["2b0a67ed"] },
     "65ba00d2": { "sig": "Pd(40,4051,INPUT)", "nClass": "mz", "sts": 20793, "aliases": ["e55db50d"] },
-    "98ec7f09": { "sig": "Dd(8,7473,INPUT)", "nClass": "Jw", "sts": 20794, "aliases": ["2b8b6d02"] }
+    "98ec7f09": { "sig": "Dd(8,7473,INPUT)", "nClass": "Jw", "sts": 20794, "aliases": ["2b8b6d02"] },
+    "b6fad11a": { "sig": "Ae(17,8744,INPUT)", "nClass": "op", "sts": 20795, "aliases": ["9ffc6c7c"] }
   }
 }
