@@ -2,8 +2,8 @@ name: Probe player
 
 on:
   schedule:
-    # Run once every day at 17 minutes past midnight UTC
-    - cron: "17 0 * * *"
+    # Run every hour at 17 minutes past
+    - cron: "17 * * * *"
   workflow_dispatch:
     inputs:
       player_hash:
@@ -32,24 +32,31 @@ jobs:
   probe:
     name: Derive and validate (read-only)
     runs-on: ubuntu-latest
+    outputs:
+      result: ${{ steps.probe.outcome }}
     steps:
-      - uses: actions/checkout@v4
+      - &checkout
+        uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
+      - &setup-python
+        uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - uses: actions/setup-node@v4
+      - &setup-node
+        uses: actions/setup-node@v4
         with:
           node-version: "22"
 
       - name: Probe
-        env:
+        id: probe
+        # The retry job decides whether the run fails
+        continue-on-error: true
+        env: &probe-env
           YT_COOKIE: ${{ secrets.YT_COOKIE }}
           YT_VISITOR_DATA: ${{ secrets.YT_VISITOR_DATA }}
           YT_DATASYNC_ID: ${{ secrets.YT_DATASYNC_ID }}
-          SWIPHIE_DISCORD_WEBHOOK: ${{ secrets.SWIPHIE_DISCORD_WEBHOOK }}
-        run: |
+        run: &probe-script |
           set -euo pipefail
           args=()
           if [ -n "${{ inputs.player_hash }}" ]; then
@@ -60,11 +67,14 @@ jobs:
           fi
           python -m swiphie probe "${args[@]}" --json | tee probe-result.json
 
-      - name: Verify artifacts
+      - &verify
+        name: Verify artifacts
+        if: steps.probe.outcome == 'success'
         run: python -m swiphie verify
 
-      - name: Upload registry
-        if: always()
+      - &upload
+        name: Upload registry
+        if: steps.probe.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: registry
@@ -72,10 +82,35 @@ jobs:
           if-no-files-found: warn
           retention-days: 7
 
+  # YouTube can refuse one GitHub server and accept the next, so this runs on a new one
+  retry:
+    name: Try once more after 5 minutes
+    needs: probe
+    if: needs.probe.outputs.result == 'failure'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wait
+        run: sleep 300
+
+      - *checkout
+      - *setup-python
+      - *setup-node
+
+      - name: Probe
+        id: probe
+        env: *probe-env
+        run: *probe-script
+
+      - *verify
+      - *upload
+
   publish:
     name: Publish validated configs
-    needs: probe
-    if: github.event_name == 'schedule' || vars.AUTO_DEPLOY_CONFIG == 'true' || inputs.force_deploy == true
+    needs: [probe, retry]
+    if: >-
+      !cancelled() && needs.probe.result == 'success'
+      && (needs.probe.outputs.result == 'success' || needs.retry.result == 'success')
+      && (github.event_name == 'schedule' || vars.AUTO_DEPLOY_CONFIG == 'true' || inputs.force_deploy == true)
     runs-on: ubuntu-latest
     permissions:
       contents: write

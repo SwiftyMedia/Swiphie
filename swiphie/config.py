@@ -15,6 +15,8 @@ DEFAULT_VIDEO_IDS = (
     "9bZkp7q19f0",
     "IgxYypxZDTQ",
     "kJQP7kiw5Fk",
+    "K4DyBUG242c",
+    "p7ZsBPK656s",
 )
 
 DEFAULT_USER_AGENT = (
@@ -105,7 +107,6 @@ class Config:
     user_agent: str = DEFAULT_USER_AGENT
     web_ua: str = DEFAULT_WEB_UA
     cookie_file: Path | None = None
-    discord_webhook: str | None = None
 
     @classmethod
     def from_env(cls) -> "Config":
@@ -176,7 +177,6 @@ class Config:
             user_agent=_env("SWIPHIE_USER_AGENT") or DEFAULT_USER_AGENT,
             web_ua=_env("SWIPHIE_WEB_UA") or DEFAULT_WEB_UA,
             cookie_file=Path(cookie_value) if cookie_value else None,
-            discord_webhook=_env("SWIPHIE_DISCORD_WEBHOOK"),
         )
         if not VIDEO_ID_RE.fullmatch(config.warmup_video_id):
             raise ConfigError(
@@ -205,5 +205,4 @@ class Config:
             "maxCandidatePairs": self.max_candidate_pairs,
             "clientVersion": self.client_version or "auto",
             "cookieFile": str(self.cookie_file) if self.cookie_file else None,
-            "discordWebhookConfigured": bool(self.discord_webhook),
         }

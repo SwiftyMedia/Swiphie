@@ -83,8 +83,7 @@ https://raw.githubusercontent.com/SwiftyMedia/Swiphie/config.json/registry/playe
 
 The `config.json` tag is a moving tag updated by CI whenever the validated
 registry changes. This lets SwiftyTube receive cipher updates without a new
-SwiftyTube package release. The bundled SwiftyTube file remains an offline
-fallback
+SwiftyTube package release, and SwiftyTube keeps the last copy it downloaded
 
 ## Validation
 
@@ -102,7 +101,6 @@ Settings are controlled by environment variables, including:
 - `SWIPHIE_PLAYER_HASHES`
 - `SWIPHIE_CLIENT_VERSION`
 - `SWIPHIE_COOKIE_FILE`
-- `SWIPHIE_DISCORD_WEBHOOK`
 
 Run this to see all resolved settings:
 
@@ -116,8 +114,9 @@ Cookie files and environment secrets are ignored by Git
 
 `.github/workflows/ci.yml` runs compilation, unit tests, and registry checks
 
-`.github/workflows/probe-player.yml` probes YouTube once every 24 hours and
-publishes only when a validated registry change is found
+`.github/workflows/probe-player.yml` checks YouTube every hour, validates a
+player only when it is new, and publishes only when a validated registry change
+is found. A failed probe is tried once more after 5 minutes on a new server
 
 The workflow needs Contents write access to move the `config.json` tag in
 Swiphie. No SwiftyTube repository token is required for config publishing

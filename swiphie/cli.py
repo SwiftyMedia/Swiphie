@@ -11,7 +11,6 @@ from . import __version__
 from .config import Config, ConfigError
 from .deriver import derive_player_config, derived_to_entry
 from .discovery import discover_player_candidates
-from .notify import notify_probe_failure
 from .parser import format_paste_ready_entry
 from .player_source import load_player_source
 from .probe import run_player_probe
@@ -155,7 +154,6 @@ def _cmd_probe(config: Config, args: argparse.Namespace) -> int:
                     json.dumps(failure.details, indent=2, ensure_ascii=False),
                     file=sys.stderr,
                 )
-            notify_probe_failure(config, failure)
         else:
             print("probe failed without details", file=sys.stderr)
     return 0 if result.ok else 1

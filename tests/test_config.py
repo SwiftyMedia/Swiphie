@@ -31,10 +31,6 @@ class ConfigTests(unittest.TestCase):
             with self.assertRaises(ConfigError):
                 Config.from_env()
 
-    def test_public_dict_hides_webhook(self) -> None:
-        config = Config(discord_webhook="https://secret")
-        self.assertNotIn("https://secret", str(config.as_public_dict()))
-
 
 if __name__ == "__main__":
     unittest.main()

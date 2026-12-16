@@ -197,6 +197,7 @@ def run_player_probe(
         return _fail("state", candidate.player_hash if candidate else "unknown", str(exc))
 
     # 3. Pick a candidate. Prefer one that is not in the table yet.
+    discovered = candidate is None
     if candidate is None:
         candidate = next(
             (
@@ -220,6 +221,8 @@ def run_player_probe(
         # that is absent from ``players``; that would make the registry invalid.
         needs_current = (
             update_current
+            # YouTube serves several players at once, so each check could move it
+            and not discovered
             and existing is not None
             and player_url is not None
             and (
