@@ -440,6 +440,7 @@
     "98ec7f09": { "sig": "Dd(8,7473,INPUT)", "nClass": "Jw", "sts": 20794, "aliases": ["2b8b6d02"] },
     "b6fad11a": { "sig": "Ae(17,8744,INPUT)", "nClass": "op", "sts": 20795, "aliases": ["9ffc6c7c"] },
     "6a2b8527": { "sig": "fm(8,3275,INPUT)", "nClass": "Xo", "sts": 20796, "aliases": ["8241ad7e"] },
-    "1bc42161": { "sig": "yb(9,4898,INPUT)", "nClass": "wb", "sts": 20800, "aliases": ["40d9f448"] }
+    "1bc42161": { "sig": "yb(9,4898,INPUT)", "nClass": "wb", "sts": 20800, "aliases": ["40d9f448"] },
+    "1ba5f3ca": { "sig": "Al(1,4046,INPUT)", "nClass": "$d", "sts": 20801, "aliases": ["c6798a6f"] }
   }
 }
