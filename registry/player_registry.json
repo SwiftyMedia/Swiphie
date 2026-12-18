@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-18T05:24:37Z",
+  "updatedAt": "2026-12-18T12:47:29Z",
   "current": {
-    "playerHash": "adc1f0ef",
-    "playerUrl": "https://www.youtube.com/s/player/adc1f0ef/player_ias.vflset/en_GB/base.js",
-    "discoveredAt": "2026-12-18T05:24:37Z"
+    "playerHash": "e03ac44d",
+    "playerUrl": "https://www.youtube.com/s/player/e03ac44d/player_ias.vflset/en_GB/base.js",
+    "discoveredAt": "2026-12-18T12:47:29Z"
   },
   "players": [
     {
@@ -126,6 +126,16 @@
       "validator": "swiphie",
       "configPath": "registry/player_configs.json",
       "releaseTag": "player-b6fad11a"
+    },
+    {
+      "playerHash": "e03ac44d",
+      "playerUrl": "https://www.youtube.com/s/player/e03ac44d/player_ias.vflset/en_GB/base.js",
+      "sha256": "01704389515a7561362ff6516d94e90cd995c765107457df68fcd11e87cf4b2f",
+      "firstSeenAt": "2026-12-18T12:47:29Z",
+      "status": "validated",
+      "validator": "swiphie",
+      "configPath": "registry/player_configs.json",
+      "releaseTag": "player-e03ac44d"
     }
   ]
 }

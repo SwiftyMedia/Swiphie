@@ -443,6 +443,6 @@
     "1bc42161": { "sig": "yb(9,4898,INPUT)", "nClass": "wb", "sts": 20800, "aliases": ["40d9f448"] },
     "1ba5f3ca": { "sig": "Al(1,4046,INPUT)", "nClass": "$d", "sts": 20801, "aliases": ["c6798a6f"] },
     "32ecd6ef": { "sig": "Eu(1,1941,INPUT)", "nClass": "qL", "sts": 20802, "aliases": ["ae204376"] },
-    "adc1f0ef": { "sig": "Zk(1,1941,INPUT)", "nClass": "ur", "sts": 20802, "aliases": ["aabf66bb"] }
+    "adc1f0ef": { "sig": "Zk(1,1941,INPUT)", "nClass": "ur", "sts": 20802, "aliases": ["aabf66bb", "e03ac44d"] }
   }
 }
