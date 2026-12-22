@@ -445,6 +445,7 @@
     "32ecd6ef": { "sig": "Eu(1,1941,INPUT)", "nClass": "qL", "sts": 20802, "aliases": ["ae204376"] },
     "adc1f0ef": { "sig": "Zk(1,1941,INPUT)", "nClass": "ur", "sts": 20802, "aliases": ["aabf66bb", "e03ac44d"] },
     "36f5193a": { "sig": "Db(20,4176,INPUT)", "nClass": "Cb", "sts": 20805, "aliases": ["cd3a996a"] },
-    "d61253e6": { "sig": "jj(20,4176,INPUT)", "nClass": "Id", "sts": 20805, "aliases": ["03e5cd56"] }
+    "d61253e6": { "sig": "jj(20,4176,INPUT)", "nClass": "Id", "sts": 20805, "aliases": ["03e5cd56"] },
+    "93ad8316": { "sig": "yb(75,4645,INPUT)", "nClass": "wb", "sts": 20808, "aliases": ["56ab74f8"] }
   }
 }
